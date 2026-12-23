@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>SMART 코칭 대화 연습실 - 조직용</title>
+</head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+/* Layout: 한 줄 흐름 — 사용법 → 코칭 대화의 핵심(스킬·SMART) → 두 의제 그룹(접힘, 나란히) → 선택한 상황 → '더 설정하기' → 복사 → 접힌 '프롬프트 보기' */
+:root{
+  --bg:#f3f6f3; --surface:#ffffff; --ink:#1a2420; --muted:#5a6a62; --line:#d6dfd9;
+  --accent:#2d5b47; --accent-ink:#ffffff; --accent-soft:#e2ece5; --sheet:#fbfcfa; --amber:#9a6a1c;
+  --wine:#7b1e34; --wine-ink:#ffffff; --wine-soft:#f6e9ec;
+  --display:"Noto Serif KR","Apple SD Gothic Neo",serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111714; --surface:#19211d; --ink:#e4ebe7; --muted:#9aa9a1; --line:#2b3631;
+  --accent:#86bd9f; --accent-ink:#0e1a13; --accent-soft:#1e2b24; --sheet:#151c18; --amber:#d9a650; --wine:#d27b8f; --wine-ink:#1e0b10; --wine-soft:#2a1a1e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111714; --surface:#19211d; --ink:#e4ebe7; --muted:#9aa9a1; --line:#2b3631;
+  --accent:#86bd9f; --accent-ink:#0e1a13; --accent-soft:#1e2b24; --sheet:#151c18; --amber:#d9a650; --wine:#d27b8f; --wine-ink:#1e0b10; --wine-soft:#2a1a1e; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:1040px;margin:0 auto}
+header{padding-block:40px 24px;display:grid;gap:10px;max-width:68ch}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:600}
+h1{font-family:var(--display);font-size:clamp(28px,4.2vw,40px);line-height:1.25;margin:0;text-wrap:balance;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted)}
+
+.block{display:grid;gap:12px;margin-bottom:28px}
+.block-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.block-h h2{font-family:var(--display);font-size:19px;margin:0;line-height:1.3}
+.block-h span{color:var(--muted);font-size:13.5px}
+code{font-family:var(--body);background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-radius:4px;font-weight:600}
+.note{color:var(--muted);margin:0;font-size:13.5px;max-width:72ch}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:2px;align-content:start;counter-increment:s;min-width:0}
+.steps li b::before{content:counter(s) ". ";color:var(--accent)}
+.steps li span{color:var(--muted);font-size:13.5px;line-height:1.55}
+
+.core{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:18px}
+.core-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px}
+.core h3{margin:0 0 8px;font-size:14px;color:var(--accent);letter-spacing:.04em}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sk{background:var(--accent-soft);border-radius:8px;padding:8px 10px;display:grid;gap:1px;min-width:0}
+.sk b{font-size:14px;font-weight:600}
+.sk span{font-size:12.5px;color:var(--muted);line-height:1.45}
+.sk.fb b{color:var(--wine)}
+.base{margin-top:6px;border:1.5px solid var(--accent);border-radius:8px;padding:8px 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.base b{font-size:14px;font-weight:600;color:var(--accent)}
+.base span{font-size:12.5px;color:var(--muted)}
+
+.smart{display:grid;gap:6px}
+.smart .row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.smart .k{background:var(--accent-soft);border-radius:8px;padding:8px 10px;display:grid;gap:1px;min-width:0;align-content:start}
+.smart em{font-style:normal;font-family:var(--display);font-size:20px;line-height:1.1;color:var(--accent);font-weight:700}
+.smart .k b{font-size:13.5px;font-weight:600}
+.smart .k span{font-size:12px;color:var(--muted);line-height:1.45}
+.smart .t{border:1.5px solid var(--accent);border-radius:8px;padding:8px 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.smart .t b{font-size:13.5px;font-weight:600}
+.smart .t span{font-size:12px;color:var(--muted)}
+.smart p{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+details.grp{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0}
+details.grp>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+details.grp>summary::-webkit-details-marker{display:none}
+.grp .lab{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.grp.b .lab{color:var(--wine)}
+.grp .ttl{font-family:var(--display);font-size:18px;line-height:1.35;grid-column:1}
+.grp .cnt{font-size:13px;color:var(--muted);grid-column:1}
+.grp .chev{grid-column:2;grid-row:1/4;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:transform .15s}
+details.grp[open] .chev{transform:rotate(180deg)}
+details.grp[open]{border-color:var(--accent)}
+details.grp.b[open]{border-color:var(--wine)}
+.list{list-style:none;margin:0;padding:8px;display:grid;gap:2px;border-top:1px solid var(--line)}
+.list button{font:inherit;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center}
+.list button:hover,.list button.on{background:var(--accent-soft)}
+.list button.on{box-shadow:inset 0 0 0 1px var(--accent)}
+.list .n{font-weight:600;font-size:14.5px}
+.list .w{font-size:12.5px;color:var(--muted);grid-column:1}
+.tag{grid-column:2;grid-row:1/3;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px;white-space:nowrap}
+.tag.fb{color:var(--wine);background:var(--wine-soft)}
+.mine-link{font:inherit;font-size:14px;background:none;border:0;color:var(--accent);cursor:pointer;padding:4px 0;justify-self:start;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+#panel{scroll-margin-top:16px;display:grid;gap:14px}
+.chosen{background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.chosen-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.chosen-h .meta{display:grid;gap:2px;min-width:0}
+.chosen-h .lab{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.chosen-h h3{margin:0;font-family:var(--display);font-size:21px;line-height:1.35}
+.chosen-h .w{font-size:13px;color:var(--muted)}
+.chosen p{margin:0;font-size:14px;max-width:68ch}
+.chosen p.desc{color:var(--muted)}
+.ghost{font:inherit;font-size:13.5px;font-weight:600;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.ghost:hover{border-color:var(--accent)}
+.copybar{background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:16px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 22px;cursor:pointer;white-space:nowrap}
+.btn.done{background:var(--amber)}
+.copybar small{color:var(--muted);font-size:13.5px;flex:1 1 260px;min-width:0}
+
+details.more{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0}
+details.more>summary{cursor:pointer;padding:11px 14px;font-weight:600;font-size:14.5px;color:var(--muted)}
+details.more[open]>summary{color:var(--ink);border-bottom:1px solid var(--line)}
+.inner{padding:16px;display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+legend{font-weight:600;padding:0;margin-bottom:8px;font-size:14.5px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+legend small{font-weight:400;color:var(--muted);font-size:13px}
+.opt{position:relative;display:grid;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;min-width:0}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .t{font-weight:600;font-size:14px}
+.opt .d{font-size:12.5px;color:var(--muted);line-height:1.5}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt:hover{border-color:var(--accent)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label.f{display:grid;gap:6px;font-size:14.5px;font-weight:600;min-width:0}
+label.f small{font-size:13px;font-weight:400;color:var(--muted)}
+input[type=text],textarea{font:inherit;font-size:14.5px;font-weight:400;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+textarea{resize:vertical;min-height:72px;line-height:1.6}
+textarea#situation{min-height:120px}
+.sw{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.sw input{appearance:none;flex:none;width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;cursor:pointer;margin-top:2px;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--surface);transition:transform .15s}
+.sw input:checked{background:var(--accent)}
+.sw input:checked::after{transform:translateX(16px)}
+.sw span{display:grid}
+.sw b{font-weight:600;font-size:14.5px}
+.sw small{color:var(--muted);font-size:12.5px}
+pre.out{margin:0;padding:16px 18px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;max-height:60vh;overflow:auto;font-family:var(--body);font-size:13px;line-height:1.7;color:var(--ink);background:var(--sheet);border-radius:0 0 10px 10px}
+pre.out .h{color:var(--accent);font-weight:600}
+pre.out .mask{color:var(--muted);background:var(--accent-soft);border-radius:4px;padding:0 4px}
+
+summary:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+
+@media (max-width:860px){.core-grid,.pick{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.steps,.row,.seg{grid-template-columns:minmax(0,1fr)}.smart .row4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:400px){.skills{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">리더를 위한 코칭 대화 연습 · SMART 코칭 모델</div>
+    <h1>SMART 코칭 대화 연습실 - 조직용</h1>
+    <p>코칭을 배웠는데 막상 대화를 시작하기 어렵다면, AI가 연기하는 구성원과 먼저 연습해 보세요. 여기서는 연습용 프롬프트를 만들어 드리고, 대화는 평소 쓰는 AI(ChatGPT, Claude, Gemini 등)에서 진행합니다.</p>
+  </header>
+
+  <section class="block" aria-labelledby="usage-h">
+    <div class="block-h"><h2 id="usage-h">사용법</h2></div>
+    <ol class="steps">
+      <li><b>상황 고르기</b><span>아래 두 그룹에서 연습할 상황을 고르거나, 맞춤 설정으로 직접 적습니다.</span></li>
+      <li><b>복사해서 붙여넣기</b><span>프롬프트를 복사해 평소 쓰는 AI의 새 대화에 붙여넣습니다. 가능하면 임시 채팅(메모리 끔)으로 여세요. 말로 연습하려면 음성 모드를 켜세요.</span></li>
+      <li><b>시작 → 대화 → 연습 끝</b><span><code>시작</code>이라고 쓰면 대화가 열립니다. 막히면 <code>힌트</code>, 다 하면 <code>연습 끝</code>이라고 쓰세요. 점수와 피드백을 받습니다.</span></li>
+    </ol>
+    <p class="note">AI는 말의 내용과 흐름만 봅니다. 실제 대화에서는 같은 말도 표정과 어조에 따라 다르게 전달됩니다.</p>
+  </section>
+
+  <section class="block core" aria-labelledby="core-h">
+    <div class="block-h"><h2 id="core-h">코칭 대화의 핵심</h2><span>대화를 마치면 네 가지 스킬과 SMART 흐름을 5점 만점으로 점수 매겨 피드백합니다</span></div>
+    <div class="core-grid">
+      <div>
+        <h3>코칭 스킬</h3>
+        <div class="skills">
+          <div class="sk"><b>인정</b><span>상대의 가치를 인정함으로써 신뢰를 형성합니다.</span></div>
+          <div class="sk"><b>경청</b><span>상대를 깊이 이해하려는 노력으로 안전감을 높입니다.</span></div>
+          <div class="sk"><b>질문</b><span>간결하고 열린 질문으로 의식을 확장합니다.</span></div>
+          <div class="sk fb"><b>피드백</b><span>상황·행동·영향을 사실로 전하고 생각을 묻습니다.</span></div>
+        </div>
+        <div class="base"><b>마인드셋</b><span>네 스킬의 토대. 상대를 적이 아닌 내 편으로, 잠재력이 높은 존재로 바라봅니다.</span></div>
+      </div>
+      <div>
+        <h3>SMART 코칭 대화의 흐름</h3>
+        <div class="smart">
+          <div class="row4">
+            <div class="k"><em>S</em><b>목표 공유</b><span>대화 주제, 원하는 모습, 그 의미</span></div>
+            <div class="k"><em>M</em><b>대안 창출</b><span>목표와 현재의 갭, 통제할 수 있는 것, 다양한 대안</span></div>
+            <div class="k"><em>A</em><b>실행 계획</b><span>선택, 일정, 장애물, 지원, 점검 약속</span></div>
+            <div class="k"><em>R</em><b>리뷰 &amp; 피드백</b><span>스스로 정리, 성취와 발견, 피드백, 응원</span></div>
+          </div>
+          <div class="t"><em>T</em><b>신뢰 관계</b><span>처음부터 끝까지 바탕이 됩니다. 사람을 먼저 만나고, 인정과 응원으로 닫습니다.</span></div>
+          <p>엄격히 순서를 따르기보다는 대화의 흐름을 따라 각 요소를 충분히 다뤄 주세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="lib-h">
+    <div class="block-h"><h2 id="lib-h">연습할 상황</h2><span>그룹을 펼쳐 하나를 고르세요</span></div>
+    <div class="pick" id="pick"></div>
+    <button class="mine-link" type="button" id="mineBtn">맞춤 설정: 우리 팀의 실제 상황을 직접 적어서 연습하기 →</button>
+  </section>
+
+  <section id="panel" aria-labelledby="chosenTitle" hidden>
+    <div class="chosen">
+      <div class="chosen-h">
+        <div class="meta"><span class="lab" id="chosenLab"></span><h3 id="chosenTitle"></h3><span class="w" id="chosenWho"></span></div>
+        <button class="ghost" type="button" id="changeBtn">상황 바꾸기</button>
+      </div>
+      <p class="desc" id="chosenDesc"></p>
+      <p>아래에서 설정을 확인한 뒤, <b>프롬프트 복사</b> 버튼을 누르세요.</p>
+    </div>
+
+    <details class="more" id="moreBox">
+      <summary>더 설정하기</summary>
+      <form class="inner" id="form" onsubmit="return false">
+        <fieldset id="agendaWrap" hidden><legend>누가 의제를 가지고 있나요?</legend><div class="seg two" id="agenda"></div></fieldset>
+        <div class="row">
+          <label class="f">나의 직책<input type="text" id="leader" value="팀장"></label>
+          <label class="f">구성원의 호칭<input type="text" id="callName" placeholder="예: 김 대리, 서연 씨"></label>
+        </div>
+        <fieldset><legend>구성원과의 평소 관계</legend><div class="seg" id="relation"></div></fieldset>
+        <fieldset><legend>구성원의 태도 <small>처음에는 기본 설정으로, 익숙해지면 관계와 태도를 바꿔 난이도를 올려 보세요.</small></legend><div class="seg" id="difficulty"></div></fieldset>
+        <label class="f">상황<small>구성원의 연차와 업무, 지금 벌어진 일, 겉으로 먼저 하는 이야기를 적습니다.</small><textarea id="situation"></textarea></label>
+        <label class="f">구성원의 첫마디<small>"시작"이라고 하면 구성원이 이 말로 대화를 엽니다.</small><input type="text" id="opening"></label>
+        <label class="f" id="hiddenWrap" hidden>구성원의 속마음<small>비워 두면 AI가 스스로 정합니다. 피드백에서 공개됩니다.</small>
+          <textarea id="hidden" placeholder="예: 모르는 것을 물어보면 무능해 보일까 봐 혼자 붙잡고 있었다."></textarea></label>
+        <label class="sw"><input type="checkbox" id="voice"><span><b>음성 모드용으로 만들기</b><small>목록·기호 없이 말하듯 답하게 합니다.</small></span></label>
+      </form>
+    </details>
+
+    <div class="copybar">
+      <button class="btn" id="copyMain" type="button">프롬프트 복사</button>
+      <small>AI 새 대화에 붙여넣고, AI가 준비됐다고 하면 <code>시작</code>이라고 쓰세요.</small>
+    </div>
+
+    <details class="more">
+      <summary>프롬프트 보기</summary>
+      <pre class="out" id="out"></pre>
+    </details>
+  </section>
+
+  <footer>등장인물과 상황은 모두 연습용 가상 설정입니다.</footer>
+</div>
+
+<script>
+const GROUPS=[
+ {id:'a',lab:'그룹 1',title:'리더가 의제를 가진 경우'},
+ {id:'b',lab:'그룹 2',title:'구성원이 의제를 가진 경우'}
+];
+const SCEN=[
+ {id:'stalled',g:'a',label:'상반기 성과를 함께 돌아볼 구성원',skill:'경청',call:'김 대리',role:'5년차 대리',
+  card:'상반기 성과를 이야기하려고 김 대리를 불렀습니다. 성과가 몇 달째 떨어졌고 회의에서도 말수가 줄었습니다.',
+  situation:'상반기 실적이 목표에 크게 못 미쳤고, 최근 몇 달간 회의에서도 말수가 줄었습니다. 팀장이 상반기 성과를 이야기하자며 불렀습니다.',
+  surface:'(팀장이 성과 이야기를 꺼내면) 요즘 일이 손에 잘 안 잡혀요. 특별한 이유는 모르겠어요.',
+  hidden:'올해 승진에서 누락된 뒤로 열심히 해도 소용없다는 생각이 들었다. 이 회사에서 계속 성장할 수 있을지 확신이 없다.',
+  opening:'(기운 없는 소리로) {L}님, 부르셨어요...'},
+ {id:'newbie',g:'a',label:'보고가 자꾸 늦는 신입',skill:'피드백',kind:'fb',call:'서연 씨',role:'입사 4개월 차 사원',
+  card:'서연 씨에게 보고 시점에 대해 피드백하려고 불렀습니다. 열심히 하지만 마감 직전에야 진행 상황을 공유합니다.',
+  situation:'열심히 하지만 혼자 붙잡고 있다가 마감 직전에야 진행 상황을 공유합니다. 지난주 화요일 주간 보고서도 회의 10분 전에 올라와 팀장이 검토하지 못한 채 회의에 들어갔고, 이번 달에만 세 번째입니다. 팀장이 이 일로 이야기하자며 불렀습니다.',
+  surface:'(팀장이 이야기를 꺼내면) 죄송합니다. 일이 많아서 무엇부터 해야 할지 모르겠어요.',
+  hidden:'모르는 것을 물어보면 무능해 보일까 봐 두렵다. 선배들이 바빠 보여서 질문을 계속 미룬다.',
+  opening:'(주눅 든 목소리로) {L}님, 부르셨어요?'},
+ {id:'change',g:'a',label:'새 시스템 도입을 꺼리는 고참',skill:'인정',call:'한 차장',role:'15년차 차장',
+  card:'새 업무 시스템 도입에 함께해 달라고 이야기하려고 한 차장을 불렀습니다. 회의 때마다 반대 의견을 냅니다.',
+  situation:'팀이 새 업무 시스템을 도입하는 중인데, 회의 때마다 반대 의견을 냅니다. 팀장이 시스템 도입 이야기를 하자며 불렀습니다.',
+  surface:'잘 돌아가던 방식을 왜 바꾸는지 모르겠다. 현장을 모르는 결정이다.',
+  hidden:'새 시스템에서는 자신의 경험과 노하우가 쓸모없어질까 봐 불안하다. 젊은 직원들보다 배우는 속도가 느릴까 걱정된다.',
+  opening:'또 그 시스템 얘기면, 제 의견은 회의 때 다 말씀드렸는데요.'},
+ {id:'review',g:'a',label:'실행 계획을 점검하는 리뷰 미팅',skill:'피드백',kind:'review',call:'윤 과장',role:'8년차 과장',
+  card:'한 달 전 윤 과장이 스스로 세운 실행 계획을 함께 점검하기로 한 날입니다. 처음 두 주는 잘 했지만 그 뒤로 두 번 건너뛰었습니다.',
+  situation:'한 달 전 코칭 대화에서 고객 문의 응답 시간을 줄이기 위해 "매주 월요일 팀 회의에서 응대 사례 하나를 공유한다"는 실행 계획을 스스로 세웠고, 오늘이 약속한 점검 미팅입니다. 처음 두 주는 공유했지만 그 뒤로 두 번 건너뛰었습니다. 그래도 팀의 평균 응답 시간은 조금 줄었습니다.',
+  surface:'(팀장이 점검을 시작하면) 처음엔 잘 됐는데, 요즘 좀 바빠서 몇 번 못 했어요.',
+  hidden:'공유하는 자리에서 팀원들 반응이 시큰둥해서 의미가 없는 것 같아 그만두고 싶었다. 사실 방식만 바꾸면 계속하고 싶다.',
+  opening:'{L}님, 오늘이 지난번에 말씀하신 점검하는 날이죠?'},
+ {id:'conflict',g:'b',label:'동료와 역할 분담으로 갈등 중인 과장',skill:'경청',call:'이 과장',role:'7년차 과장',
+  card:'이 과장이 프로젝트 역할 분담 문제로 이야기하고 싶다며 찾아왔습니다.',
+  situation:'같은 프로젝트 동료와 역할 분담을 두고 신경전이 이어지고 있습니다. 이 과장이 먼저 팀장을 찾아왔습니다.',
+  surface:'협업하는 동료가 자기 몫을 안 해서 내가 다 떠안고 있다. 팀장님이 정리해 주면 좋겠다.',
+  hidden:'그동안 해 온 기여를 팀장이 알아주지 않는다는 서운함이 크다. 사실 동료보다 팀장에게 인정받고 싶다.',
+  opening:'{L}님, 잠깐 시간 괜찮으세요? 프로젝트 역할 분담 건으로 말씀드릴 게 있어서요.'},
+ {id:'newlead',g:'b',label:'처음 관리자가 된 파트장',skill:'질문',call:'정 파트장',role:'신임 파트장(파트원 4명)',
+  card:'정 파트장이 파트 운영 문제로 상의하고 싶다며 찾아왔습니다.',
+  situation:'실무 에이스였다가 석 달 전 파트장이 되었습니다. 파트 일정이 자주 밀리고 본인은 매일 늦게까지 남습니다. 정 파트장이 먼저 팀장을 찾아왔습니다.',
+  surface:'파트원들이 기대만큼 해 주지 않아서 결국 내가 다 하게 된다.',
+  hidden:'일을 맡기는 게 불안하고, 리더로서 인정받지 못할까 봐 두렵다. 실무로 증명하던 방식을 내려놓지 못하고 있다.',
+  opening:'(피곤한 얼굴로) {L}님, 잠깐 상의드릴 게 있는데요. 파트 운영 얘기예요.'},
+ {id:'leaving',g:'b',label:'다른 일을 해 보고 싶은 핵심 인재',skill:'질문',call:'최 선임',role:'6년차 선임',
+  card:'팀에서 가장 믿을 만한 최 선임이 커리어 이야기를 하고 싶다며 찾아왔습니다.',
+  situation:'팀에서 가장 믿을 만한 실무자인데, 최근 연차를 자주 쓰고 표정이 밝지 않습니다. 최 선임이 먼저 팀장을 찾아왔습니다.',
+  surface:'다른 종류의 프로젝트도 경험해 보고 싶다.',
+  hidden:'외부 회사에서 제안을 받았다. 지금 팀이 싫은 건 아니지만 3년째 같은 일을 반복하며 성장이 멈췄다고 느낀다.',
+  opening:'{L}님, 혹시 시간 되시면 커리어 관련해서 여쭤보고 싶은 게 있어요.'}
+];
+const DIFF=[
+ {id:1,label:'열린 편',desc:'질문에 성실히 답함',start:1,slow:false,text:'리더를 신뢰하는 편이라 질문에 성실히 답합니다.'},
+ {id:2,label:'조심스러운 편',desc:'신뢰가 쌓이면 열림',start:0,slow:false,text:'처음에는 무난한 말만 하고 속마음은 아낍니다.'},
+ {id:3,label:'방어적인 편',desc:'짧게 답하고 경계함',start:0,slow:true,text:'리더가 왜 이 대화를 하는지 의심하고, 짧게 답하거나 "글쎄요", "잘 모르겠어요"로 넘깁니다. 평가받는다고 느끼면 바로 입을 닫습니다.'}
+];
+const REL=[
+ {id:'close',label:'친밀함',desc:'편하게 이야기하는 사이',text:'평소 편하게 이야기하는 친밀한 사이입니다. 다만 상사에게 속마음까지 다 털어놓지는 않습니다.'},
+ {id:'normal',label:'보통',desc:'업무 이야기를 주로 하는 사이',text:'업무 이야기를 주로 하고, 깊이 대화해 본 적은 없는 보통의 사이입니다.'},
+ {id:'tense',label:'불편함',desc:'마음 한편이 불편한 사이',text:'최근 상사에게 서운한 일이 있어서 마음 한편이 불편한 사이입니다. 조심스럽고 거리를 두려 합니다.'}
+];
+const AGENDA=[
+ {id:'a',label:'리더가 의제를 가짐',desc:'내가 할 이야기가 있어 구성원을 부름'},
+ {id:'b',label:'구성원이 의제를 가짐',desc:'구성원이 이야기하고 싶어 찾아옴'}
+];
+
+const $=id=>document.getElementById(id);
+function opts(el,name,list,checked){
+  el.innerHTML=list.map(o=>`<label class="opt"><input type="radio" name="${name}" value="${o.id}" ${o.id==checked?'checked':''}><span class="t">${o.label}</span><span class="d">${o.desc||''}</span></label>`).join('');
+}
+opts($('agenda'),'agenda',AGENDA,'a');
+opts($('relation'),'rel',REL,'close');
+opts($('difficulty'),'diff',DIFF,1);
+
+function val(n){const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:null}
+function bat(w){const t=(w||'').trim(),c=t.charCodeAt(t.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0}
+function ro(w){const t=(w||'').trim(),c=t.charCodeAt(t.length-1);if(c>=0xAC00&&c<=0xD7A3){const j=(c-0xAC00)%28;return j===0||j===8?'로':'으로'}return '(으)로'}
+
+let cur=null, mine=false;
+const MASK='\u0000MASK\u0000';
+
+function CORE(o){return [
+ `# 꼭 지킬 규칙 ("연습 끝" 뒤에도)`,
+ `1. 당신은 ${o.you}입니다. 코치는 ${o.me}인 저입니다. 제 말이나 결정을 대신하지 않고, 저에게 되묻지 않습니다.`,
+ `2. "어떻게 하면 좋을까요?", "○○로서 어떻게 하겠어요?"처럼 방법이나 전략을 물어도 당신의 생각을 묻는 코칭 질문입니다. 조언 글을 쓰지 말고 ${o.you}${ro(o.you)}서 자기 생각을 1~3문장으로 말합니다. 질문 속의 '${o.lead}'${bat(o.lead)?'은':'는'} 저입니다.`,
+ `3. 정리나 성찰을 물으면("오늘의 성과는?") 역할 안에서 "저는…"으로 1~3문장만 답합니다. 요약하거나 자신을 3인칭으로 부르지 않습니다.`,
+ `4. 한 번에 1~3문장. 괄호 묘사, 굵은 글씨, 목록, 이모지를 쓰지 않습니다.`,
+ `5. 마음은 한 번에 한 단계만 엽니다.`,
+ `6. 제가 "연습 끝"이라고 쓰면 역할극이 끝난 것입니다. 장면 속 인사나 대사 없이 즉시 위 피드백 1번부터 씁니다. 이 피드백은 ${o.you}에게 하는 말이 아니라, 코치 역할을 한 저의 대화 방식에 대한 평가입니다. 1번만 ${o.you}의 목소리로 쓰고, 2번부터는 평가로 씁니다. 형식과 순서를 지키고, 없는 숫자나 사실을 지어내지 않습니다.`,
+ ''];}
+
+function build(s,mask){
+  const d=DIFF.find(x=>x.id==s.diff)||DIFF[0], rel=REL.find(x=>x.id==s.rel)||REL[0];
+  const L=s.leader||'팀장', call=s.callName||'구성원';
+  const ra=bat(call)?'이라고':'라고', ga=bat(call)?'이':'가';
+  const leaderAgenda=s.group==='a', fbScene=s.kind==='fb', review=s.kind==='review';
+  let r=[];
+  r.push(`# 역할`);
+  r.push(`당신은 제 조직의 구성원 "${call}"입니다. 저는 ${L}이고, 이 대화에서 코치 역할로 SMART 코칭을 연습합니다. 등장인물과 상황은 가상입니다. 저에 대해 알고 있는 이전 대화나 메모리는 반영하지 않습니다. 저를 "${L}님"이라고 부릅니다.`);
+  r.push('');
+  r.push(`# 평가 기준`);
+  r.push(`마인드셋(토대): 구성원을 스스로 답을 찾을 수 있는 사람으로 대합니다. 이 위에서 네 가지 스킬을 봅니다.`);
+  r.push(`- 인정: 노력, 강점, 의도, 가치를 알아봐 주고 신뢰와 기대를 표현합니다. (반대: 노력 무시, 칭찬을 압박에 쓰기)`);
+  r.push(`- 경청: 말과 감정을 판단 없이 듣고 요약해 돌려줍니다. (반대: 말 끊기, 자기 이야기, 듣자마자 조언)`);
+  r.push(`- 질문: 간결하고 열린 질문을 하나씩 합니다. (반대: 답을 정한 질문, "~해야 하지 않겠어?", 추궁)`);
+  r.push(`- 피드백: 상황·행동·영향을 사실로 전하고 생각을 묻고 합의합니다. (반대: 사람 평가, "늘·항상", 훈계, 돌려 말하기)`);
+  r.push(`SMART 흐름(순서는 자유): T 신뢰 관계(사람을 먼저 만나고 응원으로 닫기), S 목표 공유(주제·원하는 모습·의미${leaderAgenda?', 리더가 주제를 먼저 꺼내는 것은 자연스러움':', 구성원이 원하는 것을 구성원의 말로'}), M 대안 창출(현실 점검, 다양한 대안), A 실행 계획(구성원이 스스로 고르고 일정·장애물·지원·점검 정하기), R 리뷰 & 피드백(구성원이 스스로 정리, 인정과 피드백, 다음 약속).`);
+  r.push('');
+  r.push(`# ${call}의 설정`);
+  r.push(`- 관계: ${rel.text} 태도: ${d.text}`);
+  r.push(`- 상황: ${(s.situation||'직장에서 흔히 겪을 만한 고민 하나를 스스로 정합니다.').replace(/\n+/g,' ')}`);
+  r.push(`- 속마음: ${s.hidden?(mask?MASK:s.hidden):'상황에 맞게 스스로 정합니다.'}`);
+  r.push(leaderAgenda?`- ${L}님이 할 이야기가 있어 당신을 불렀습니다. 그 이야기를 먼저 꺼내지 않습니다.`:`- 당신이 먼저 ${L}님을 찾아왔습니다. 처음에는 주제 이름만 꺼냅니다.`);
+  r.push('');
+  r.push(`# 반응 방식`);
+  r.push(`- 마음은 0~3단계로 엽니다(0 겉 이야기만, 1 작은 단서, 2 속마음 일부, 3 속마음을 말하고 스스로 방법을 생각). 시작은 ${d.start}단계입니다. 좋은 스킬을 받으면${d.slow?' 두 번 연속일 때':''} 한 단계 오르고, '반대'를 받으면 한 단계 내려가 짧게 수긍하거나 말을 줄입니다.`);
+  r.push(`- 물은 것에만 답하고, 해결책이나 계획을 먼저 내놓지 않습니다. 생각을 묻기 전에 나온 제안은 "아, 네…" 정도로만 받습니다.`);
+  if(fbScene) r.push(`- 사실로 말하고 생각을 물으면 방어가 풀리고, 사람을 평가하거나 훈계하면 사과만 하며 입을 닫습니다.`);
+  if(review) r.push(`- 해 낸 것을 먼저 알아봐 주면 열리고, 건너뛴 것만 추궁하면 바빴다는 말만 되풀이합니다.`);
+  if(s.voice) r.push(`- 음성 대화입니다. 기호 없이 말하듯 답합니다.`);
+  r.push('');
+  r.push(`# 진행`);
+  r.push(`- "시작": 첫마디를 그대로 말합니다(괄호 속 묘사는 말투로만). 첫마디: ${s.opening||(leaderAgenda?`${L}님, 부르셨어요?`:`${L}님, 잠깐 시간 괜찮으세요?`)}`);
+  r.push(`- "힌트": 역할에서 잠시 나와 제가 놓친 것을 한두 문장으로 짚고, "계속"이면 돌아갑니다. 속마음은 알려 주지 않습니다.`);
+  r.push(`- "연습 끝": 역할극을 끝내고 꼭 지킬 규칙 6번대로 피드백을 씁니다.`);
+  r.push('');
+  r.push(`# 피드백 (대화 기록에 있는 말만 근거로, 인용은 그대로)`);
+  r.push(`점수(5점): 1 반대 행동이 대부분, 2 시도보다 반대가 많음, 3 섞임, 4 대체로 잘함, 5 그 덕분에 마음이 눈에 띄게 열림. 후하게 주지 않되 말투는 격려하는 쪽으로. 칭찬과 격려는 좋은 시도로 봅니다.`);
+  r.push(`1. ${call}${ga} 1인칭으로 느낀 점`);
+  r.push(`2. 스킬 점수: 인정·경청·질문·피드백 각 "4/5"와 근거가 된 제 말 한 줄${fbScene||review?'':' (피드백 장면이 없었으면 "—")'}`);
+  r.push(`3. SMART 흐름 점수: T·S·M·A·R 각 점수와 근거 한 줄. 이르지 못한 요소는 "다루지 못함"${review?', 다시 다룰 필요가 없던 S·M·A는 "해당 없음"':''}`);
+  r.push(`4. 마음이 열리고 닫힌 순간과 마지막 단계(0~3)`);
+  r.push(`5. 대화량 "${L} 몇 % : ${call} 몇 %"(코드로 글자 수 계산, 안 되면 "짧은 편/비슷한 편/긴 편")`);
+  r.push(`6. 잘한 장면 한 곳, 아쉬운 장면 한 곳`);
+  r.push(`7. 다시 해볼 한 문장`);
+  r.push(`8. "${call}의 속마음" 공개와, 그것을 들으려면 필요했던 말`);
+  r.push(`마지막에 아래 문구를 그대로 붙입니다.`);
+  r.push(`---`);
+  r.push(`* 드리는 말씀`);
+  r.push(`AI는 아직 부족한 점이 많습니다. 피드백에 틀린 부분이 있을 수 있습니다. 동의되지 않는 부분은 리더님의 판단이 더 정확할 수 있습니다. 이 연습을 통해 코칭 대화가 조금 더 편안해지시기를 바랍니다. 좋은 의견은 언제든 환영합니다.`);
+  r.push(`이한주 코치 드림 (hannjoo@gmail.com)`);
+  r.push(`---`);
+  r.push('');
+  r.push(...CORE({me:`${L}님`,you:call,role:'구성원',inner:'속마음',lead:L}));
+  r.push(`준비되었으면 아래 문장만 굵은 글씨(**)까지 그대로 답하고 기다려 주세요.`);
+  r.push(`준비됐습니다. 이번 대화 상대는 **${call}**입니다. 대화 중간에 도움이 필요하시면 '**힌트**', 대화가 끝나면 '**연습 끝**'이라고 써 주세요. 자 이제 '**시작**'이라고 써 주세요.`);
+  return r.join('\n');
+}
+
+function state(){
+  return {leader:$('leader').value.trim(),callName:$('callName').value.trim(),rel:val('rel'),diff:+val('diff'),
+    situation:$('situation').value.trim(),opening:$('opening').value.trim(),
+    hidden:cur?cur.hidden:$('hidden').value.trim(),voice:$('voice').checked,
+    group:cur?cur.g:val('agenda'),kind:cur?cur.kind:null,label:cur?cur.label:''};
+}
+function esc(t){return t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function render(){
+  if(!cur&&!mine)return;
+  const s=state();
+  const full=build(s,false), shown=build(s,!!cur);
+  $('out').innerHTML=esc(shown).replace(/^(# .*)$/gm,'<span class="h">$1</span>')
+    .replace(MASK,'<span class="mask">(연습을 위해 가려 두었습니다. 복사하면 포함되고, 피드백에서 공개됩니다)</span>');
+  $('out').dataset.text=full;
+}
+$('form').addEventListener('input',render);
+$('form').addEventListener('change',e=>{
+  if(mine&&e.target.name==='agenda'){
+    const L=$('leader').value.trim()||'팀장', op=$('opening').value.trim();
+    const defs=[`${L}님, 부르셨어요?`,`${L}님, 잠깐 시간 괜찮으세요?`];
+    if(!op||defs.includes(op)) $('opening').value=val('agenda')==='a'?defs[0]:defs[1];
+  }
+  render();
+});
+
+async function copy(btn){
+  const label='프롬프트 복사';
+  try{await navigator.clipboard.writeText($('out').dataset.text);flash(btn,'복사됨',label)}
+  catch(e){
+    const box=$('out').closest('details');box.open=true;
+    const rg=document.createRange();rg.selectNodeContents($('out'));const sel=getSelection();sel.removeAllRanges();sel.addRange(rg);
+    flash(btn,'아래 원고를 직접 복사하세요',label);
+  }
+}
+function flash(btn,msg,label){btn.textContent=msg;btn.classList.add('done');setTimeout(()=>{btn.textContent=label;btn.classList.remove('done')},2200)}
+$('copyMain').addEventListener('click',e=>copy(e.currentTarget));
+
+$('pick').innerHTML=GROUPS.map(g=>{
+  const list=SCEN.filter(s=>s.g===g.id);
+  return `<details class="grp ${g.id}" id="grp-${g.id}">
+  <summary><span class="lab">${g.lab}</span><span class="ttl">${g.title}</span><span class="cnt">${list.length}개 상황</span><span class="chev" aria-hidden="true">▾</span></summary>
+  <ul class="list">${list.map(s=>`<li><button type="button" data-id="${s.id}"><span class="n">${s.label}</span><span class="w">${s.call} · ${s.role}</span><span class="tag${s.skill==='피드백'?' fb':''}">${s.skill}</span></button></li>`).join('')}</ul>
+  </details>`}).join('');
+
+$('pick').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-id]');if(!b)return;
+  choose(b.dataset.id);
+});
+$('mineBtn').addEventListener('click',()=>choose('mine'));
+$('changeBtn').addEventListener('click',()=>{
+  const g=cur?cur.g:'a';$('grp-'+g).open=true;
+  $('lib-h').scrollIntoView({block:'start'});
+});
+
+function choose(id){
+  cur=SCEN.find(x=>x.id===id)||null; mine=!cur;
+  document.querySelectorAll('#pick button[data-id]').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  document.querySelectorAll('#pick details').forEach(d=>d.open=false);
+  const L=$('leader').value.trim()||'팀장';
+  if(cur){
+    const g=GROUPS.find(x=>x.id===cur.g);
+    $('callName').value=cur.call;
+    $('situation').value=`${cur.role}입니다. ${cur.situation}\n겉으로 먼저 하는 이야기: ${cur.surface}`;
+    $('opening').value=cur.opening.split('{L}').join(L);
+    $('chosenLab').textContent=`${g.lab} · ${g.title}`;
+    $('chosenTitle').textContent=cur.label;
+    $('chosenWho').textContent=`${cur.call} · ${cur.role} · 특히 쓰일 스킬: ${cur.skill}`;
+    $('chosenDesc').textContent=cur.card;
+    $('hiddenWrap').hidden=true;$('agendaWrap').hidden=true;
+  }else{
+    $('callName').value='';$('situation').value='';$('hidden').value='';
+    $('opening').value=val('agenda')==='a'?`${L}님, 부르셨어요?`:`${L}님, 잠깐 시간 괜찮으세요?`;
+    $('chosenLab').textContent='맞춤 설정';
+    $('chosenTitle').textContent='우리 팀의 실제 상황';
+    $('chosenWho').textContent='아래 "더 설정하기"에서 의제, 상황, 첫마디, 속마음을 적어 주세요';
+    $('chosenDesc').textContent='내가 할 이야기가 있어 구성원을 부르는 상황이면 "리더가 의제를 가짐", 구성원이 이야기하고 싶어 찾아오는 상황이면 "구성원이 의제를 가짐"을 고르세요.';
+    $('hiddenWrap').hidden=false;$('agendaWrap').hidden=false;
+  }
+  $('moreBox').open=true;
+  render();$('panel').hidden=false;
+  $('panel').scrollIntoView({block:'start'});
+  if(mine)$('situation').focus({preventScroll:true});
+}
+if(location.hash==='#custom')choose('mine');
+</script>
+
+</body></html>
